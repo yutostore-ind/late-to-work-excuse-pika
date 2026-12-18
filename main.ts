@@ -14,6 +14,20 @@ if (ENTRY.includes("  ") || !ENTRY.endsWith(".")) {
   throw new Error("entry must be one clean line ending in a period");
 }
 
+const words = ENTRY.split(" ");
+if (words.length < 10) {
+  throw new Error("entry must read as a full listing description");
+}
+const listingCues = ["turns", "pick", "Download"];
+for (const cue of listingCues) {
+  if (!ENTRY.includes(cue)) {
+    throw new Error(`entry is missing its listing cue: ${cue}`);
+  }
+}
+if (/https?:\/\//.test(ENTRY)) {
+  throw new Error("entry must not contain a URL");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
 console.log(ENTRY);
