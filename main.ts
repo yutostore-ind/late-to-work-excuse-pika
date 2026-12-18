@@ -10,6 +10,9 @@ if (ENTRY.length === 0 || ENTRY.length > MAX_ENTRY_CHARS) {
 if (ENTRY.includes("\n") || ENTRY.trim() !== ENTRY) {
   throw new Error("entry must be one line with no surrounding whitespace");
 }
+if (ENTRY.includes("  ") || !ENTRY.endsWith(".")) {
+  throw new Error("entry must be one clean line ending in a period");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
